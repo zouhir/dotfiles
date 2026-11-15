@@ -53,7 +53,7 @@ Then run `chezmoi apply`. VS Code settings use its built-in Settings Sync.
 
 ## Window management
 
-On the Mac, Rectangle Pro handles window snapping with its default shortcuts. Fedora runs KDE Plasma with its own defaults.
+On the Mac, Rectangle Pro handles window snapping with its default shortcuts. Fedora runs KDE Plasma with its own defaults, except for the bottom panel: full width, 36px tall, always visible, with only Ghostty and Chrome pinned.
 
 ## Keyboard
 
