@@ -57,7 +57,7 @@ On the Mac, Rectangle Pro handles window snapping with its default shortcuts. Fe
 
 ## Keyboard
 
-On Fedora, [keyd](https://github.com/rvaiya/keyd) makes Super behave like Cmd: `Cmd+<key>` reaches apps as `Ctrl+<key>`, and Ctrl stays Ctrl for the terminal. `Cmd+C`/`V`, `Cmd+←`/`→` and `Cmd+Space` work as on the Mac, and tapping Super alone still opens the app launcher.
+On Fedora, [keyd](https://github.com/rvaiya/keyd) makes Super behave like Cmd: `Cmd+<key>` reaches apps as `Ctrl+<key>`, and Ctrl stays Ctrl for the terminal. `Cmd+C`/`V`, `Cmd+←`/`→` and `Cmd+Space` work as on the Mac, Alt acts as Option for word movement and deletion, and tapping Super alone still opens the app launcher.
 
 ## License
 

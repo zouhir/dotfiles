@@ -30,6 +30,16 @@ pagedown = M-pagedown
 [app_switch:M]
 tab = M-tab
 
+# Alt works like Option: arrows move by word and Backspace deletes a word.
+[alt]
+left = C-left
+right = C-right
+backspace = C-backspace
+
+[alt+shift]
+left = C-S-left
+right = C-S-right
+
 # Ctrl+Alt+Cmd+arrows still move windows between monitors.
 [control+alt+cmd]
 left = C-A-M-left
