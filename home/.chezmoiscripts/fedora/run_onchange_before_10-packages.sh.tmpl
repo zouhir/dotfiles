@@ -44,7 +44,6 @@ if [ ! -f /etc/yum.repos.d/tailscale.repo ]; then
 fi
 
 sudo dnf copr enable -y scottames/ghostty
-sudo dnf copr enable -y alternateved/keyd
 
 sudo dnf install -y{{ range .packages.fedora.dnf }} {{ . }}{{ end }}
 

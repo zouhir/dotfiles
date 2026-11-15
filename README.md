@@ -55,10 +55,6 @@ Then run `chezmoi apply`. VS Code settings use its built-in Settings Sync.
 
 On the Mac, Rectangle Pro handles window snapping with its default shortcuts. Fedora runs KDE Plasma with its own defaults, except for the bottom panel: full width, 36px tall, always visible, with only Ghostty and Chrome pinned.
 
-## Keyboard
-
-On Fedora, [keyd](https://github.com/rvaiya/keyd) makes Super behave like Cmd: `Cmd+<key>` reaches apps as `Ctrl+<key>`, and Ctrl stays Ctrl for the terminal. `Cmd+C`/`V`, `Cmd+←`/`→` and `Cmd+Space` work as on the Mac, and tapping Super alone still opens the app launcher.
-
 ## License
 
 MIT
