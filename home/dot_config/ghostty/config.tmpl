@@ -17,9 +17,4 @@ scrollback-limit = 10000
 
 macos-titlebar-style = hidden
 macos-option-as-alt = true
-{{- else }}
-
-# keyd sends these for Cmd+C and Cmd+V, so copy never becomes a stray Ctrl+C.
-keybind = ctrl+insert=copy_to_clipboard
-keybind = shift+insert=paste_from_clipboard
 {{- end }}
