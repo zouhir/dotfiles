@@ -19,7 +19,7 @@ These steps can't be scripted:
 3. Restore SSH host details:
 
    ```bash
-   op read "op://Private/ssh-hosts/notesPlain" > ~/.ssh/config.local
+   op read "op://Personal/ssh-hosts/notesPlain" > ~/.ssh/config.local
    chmod 600 ~/.ssh/config.local
    ```
 
