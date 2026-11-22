@@ -2,6 +2,11 @@ function up --description 'Update dotfiles, OS packages, CLI tools and editor pl
     chezmoi update
     or return
 
+    if test -d ~/Projects/skills
+        git -C ~/Projects/skills pull --ff-only
+        and make -C ~/Projects/skills link
+    end
+
     switch (uname)
         case Darwin
             brew update
