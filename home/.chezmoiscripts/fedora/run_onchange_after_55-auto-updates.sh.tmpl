@@ -1,0 +1,11 @@
+#!/bin/bash
+# service hash: {{ include "dot_config/systemd/user/mise-upgrade.service" | sha256sum }}
+# timer hash: {{ include "dot_config/systemd/user/mise-upgrade.timer" | sha256sum }}
+set -euo pipefail
+
+# Discover downloads dnf and Flatpak updates in the background and installs
+# them on the next reboot (Fedora defaults Discover to offline updates).
+kwriteconfig6 --file PlasmaDiscoverUpdates --group Global --key UseUnattendedUpdates true
+
+systemctl --user daemon-reload
+systemctl --user enable --now mise-upgrade.timer

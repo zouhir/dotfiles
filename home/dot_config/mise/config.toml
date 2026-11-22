@@ -1,4 +1,5 @@
-# CLI tools and runtimes for both machines. `up` upgrades everything here.
+# CLI tools and runtimes for both machines. `up` upgrades everything here;
+# on Fedora a daily systemd timer (mise-upgrade.timer) does it too.
 [tools]
 bat = "latest"
 chezmoi = "latest"

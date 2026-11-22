@@ -3,4 +3,5 @@
 {{ end }}
 {{ if ne .chezmoi.os "linux" }}
 .chezmoiscripts/fedora/**
+.config/systemd
 {{ end }}
