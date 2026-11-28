@@ -28,6 +28,7 @@ packages:
       - google-chrome-stable
       - make
       - podman-docker
+      - rex
       - tailscale
       - tmux
       - unzip

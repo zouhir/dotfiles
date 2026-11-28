@@ -25,6 +25,7 @@ These steps can't be scripted:
 
 4. On macOS, create nine desktops in Mission Control so `Ctrl+1–9` works.
 5. On Fedora, reboot so the GPU memory limit applies.
+6. On Fedora, run `rex server status` and open its sign-in link to add Rex to the tailnet.
 
 API keys stay in 1Password and load at runtime, for example:
 
@@ -60,6 +61,10 @@ On the Mac, Rectangle Pro handles window snapping with its default shortcuts. Fe
 On Fedora, [Toshy](https://github.com/RedBearAK/toshy) makes shortcuts match the Mac: `Cmd+C`, `Cmd+Q`, `Option+←` and so on. It relies on apps keeping their default shortcuts, so don't rebind them. Its installer asks questions, so `chezmoi apply` only runs it from a terminal inside Plasma.
 
 Toshy is pinned to a commit in `home/.chezmoiexternal.toml.tmpl`. To upgrade, change the commit, run `chezmoi apply`, then `~/.local/share/toshy/setup_toshy.py install`.
+
+## Rex
+
+Fedora runs a personal [Rex](https://www.superlogical.com/rex/docs) server that starts at boot and keeps sessions alive after logout. `chezmoi apply` installs it from Rex's preview channel and sets up its skill for Claude Code and Codex. The server joins the tailnet as its own device, `rex`, so Rex for Mac connects to `https://rex.<tailnet>.ts.net`.
 
 ## License
 
