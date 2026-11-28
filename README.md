@@ -55,6 +55,12 @@ Then run `chezmoi apply`. VS Code settings use its built-in Settings Sync.
 
 On the Mac, Rectangle Pro handles window snapping with its default shortcuts. Fedora runs KDE Plasma with its own defaults, except for the bottom panel: full width, 36px tall, always visible, with only Ghostty and Chrome pinned.
 
+## Keyboard shortcuts
+
+On Fedora, [Toshy](https://github.com/RedBearAK/toshy) makes shortcuts match the Mac: `Cmd+C`, `Cmd+Q`, `Option+←` and so on. It relies on apps keeping their default shortcuts, so don't rebind them. Its installer asks questions, so `chezmoi apply` only runs it from a terminal inside Plasma.
+
+Toshy is pinned to a commit in `home/.chezmoiexternal.toml.tmpl`. To upgrade, change the commit, run `chezmoi apply`, then `~/.local/share/toshy/setup_toshy.py install`.
+
 ## License
 
 MIT
