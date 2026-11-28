@@ -3,4 +3,11 @@
     type = "archive"
     url = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz"
     refreshPeriod = "720h"
+
+# Toshy's installer and uninstaller. Pinned to a commit because it runs with
+# sudo; .chezmoiscripts/fedora/run_after_56-toshy.sh runs it.
+[".local/share/toshy"]
+    type = "archive"
+    url = "https://github.com/RedBearAK/toshy/archive/cdeae5e54ba2f48acb138c4d34c73b808cae88b6.tar.gz"
+    stripComponents = 1
 {{- end }}
