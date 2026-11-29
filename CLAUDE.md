@@ -23,5 +23,5 @@ Personal dotfiles for two machines, managed with chezmoi: a MacBook and a Fedora
 
 - Keep v2 small. Prefer upstream defaults, and don't copy settings that match them.
 - Never commit secrets, private keys or host details. Resolve secrets at runtime with `op`.
-- Do not modify the user name or email in `home/dot_gitconfig.tmpl`.
+- The git user name is `zouhir` and the email is `zouhir.chahoud@gmail.com`. Do not change them in `home/dot_gitconfig.tmpl`.
 - New configs must use TokyoNight Night where applicable.
