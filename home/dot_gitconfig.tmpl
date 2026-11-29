@@ -1,13 +1,19 @@
 [user]
     name = zouhir
     email = zouhir@zouhir.org
+{{- if eq .chezmoi.os "darwin" }}
     signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILW3hUMMO5pXVHDesYNvSPobUWI4AtPUEUgZsHDZU16l
+{{- else }}
+    signingkey = ~/.ssh/id_ed25519_fedora
+{{- end }}
 
 [gpg]
     format = ssh
 
 [gpg "ssh"]
+{{- if eq .chezmoi.os "darwin" }}
     program = "{{ .onePasswordSign }}"
+{{- end }}
     allowedSignersFile = ~/.ssh/allowed_signers
 
 [commit]

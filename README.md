@@ -26,6 +26,13 @@ These steps can't be scripted:
 4. On macOS, create nine desktops in Mission Control so `Ctrl+1–9` works.
 5. On Fedora, reboot so the GPU memory limit applies.
 6. On Fedora, run `rex server status` and open its sign-in link to add Rex to the tailnet.
+7. On Fedora, create its own SSH key, so Rex sessions you reach from another machine don't wait on 1Password:
+
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_fedora -C fedora
+   ```
+
+   Add the public key to GitHub as both an authentication key and a signing key, to `home/private_dot_ssh/allowed_signers`, and to the prod hosts. After each reboot, the first SSH or git command asks for the passphrase once.
 
 API keys stay in 1Password and load at runtime, for example:
 

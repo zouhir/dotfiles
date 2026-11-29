@@ -9,13 +9,18 @@ Include config.local
 # ssh_config is first-match-wins, so host blocks go before `Host *`.
 Host github.com
     User git
-    IdentityAgent "{{ .onePasswordAgent }}"
 
-Host yoyo-prod
+{{ if eq .chezmoi.os "darwin" -}}
+Host github.com yoyo-prod aarma-prod
     IdentityAgent "{{ .onePasswordAgent }}"
-
-Host aarma-prod
-    IdentityAgent "{{ .onePasswordAgent }}"
+{{- else -}}
+# Rex sessions on Fedora can't reach 1Password's approval prompt when you
+# connect from another machine, so Fedora has its own key. See the README.
+Host github.com yoyo-prod aarma-prod
+    IdentityFile ~/.ssh/id_ed25519_fedora
+    IdentitiesOnly yes
+    AddKeysToAgent yes
+{{- end }}
 
 Host *
     ControlMaster auto
