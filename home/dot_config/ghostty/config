@@ -13,8 +13,6 @@ cursor-style-blink = false
 shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
 copy-on-select = true
 scrollback-limit = 10000
-{{- if eq .chezmoi.os "darwin" }}
 
 macos-titlebar-style = hidden
 macos-option-as-alt = true
-{{- end }}
