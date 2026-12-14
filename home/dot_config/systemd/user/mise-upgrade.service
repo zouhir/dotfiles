@@ -1,7 +1,0 @@
-[Unit]
-Description=Upgrade mise and the tools it manages
-
-[Service]
-Type=oneshot
-ExecStart=-%h/.local/bin/mise self-update -y
-ExecStart=%h/.local/bin/mise upgrade

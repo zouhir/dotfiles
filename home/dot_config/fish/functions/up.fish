@@ -1,4 +1,4 @@
-function up --description 'Update dotfiles, OS packages, CLI tools and editor plugins'
+function up --description 'Update dotfiles, Homebrew packages, CLI tools and editor plugins'
     chezmoi update
     or return
 
@@ -7,14 +7,8 @@ function up --description 'Update dotfiles, OS packages, CLI tools and editor pl
         and make -C ~/Projects/skills link
     end
 
-    switch (uname)
-        case Darwin
-            brew update
-            and brew upgrade
-        case Linux
-            sudo dnf upgrade --refresh -y
-            and flatpak update -y --noninteractive
-    end
+    brew update
+    and brew upgrade
     or return
 
     mise self-update -y

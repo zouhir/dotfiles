@@ -1,8 +1,6 @@
-{{- if eq .chezmoi.os "darwin" -}}
 # OrbStack's include only works above every Host block.
 Include ~/.orbstack/ssh/config
 
-{{ end -}}
 # Host details stay out of this public repo. See "After sign-in" in the README.
 Include config.local
 
@@ -10,17 +8,8 @@ Include config.local
 Host github.com
     User git
 
-{{ if eq .chezmoi.os "darwin" -}}
 Host github.com yoyo-prod aarma-prod
-    IdentityAgent "{{ .onePasswordAgent }}"
-{{- else -}}
-# Rex sessions on Fedora can't reach 1Password's approval prompt when you
-# connect from another machine, so Fedora has its own key. See the README.
-Host github.com yoyo-prod aarma-prod
-    IdentityFile ~/.ssh/id_ed25519_fedora
-    IdentitiesOnly yes
-    AddKeysToAgent yes
-{{- end }}
+    IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 
 Host *
     ControlMaster auto
