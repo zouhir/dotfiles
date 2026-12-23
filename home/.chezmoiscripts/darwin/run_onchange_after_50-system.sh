@@ -32,7 +32,7 @@ defaults write com.apple.WindowManager StandardHideWidgets -bool true
 
 # Pinned Dock apps, in order. Apps that aren't installed are skipped.
 defaults write com.apple.dock persistent-apps -array
-for app in "Google Chrome" Ghostty Codex Claude; do
+for app in "Google Chrome" Ghostty Antigravity ChatGPT; do
     for dir in /Applications "$HOME/Applications"; do
         [ -d "$dir/$app.app" ] || continue
         defaults write com.apple.dock persistent-apps -array-add \

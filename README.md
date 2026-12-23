@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal setup for a MacBook, managed with [chezmoi](https://www.chezmoi.io/). Uses fish, Ghostty, Neovim (LazyVim), mise and 1Password, all in TokyoNight Night.
+Personal setup for a MacBook, managed with [chezmoi](https://www.chezmoi.io/). Built for instant software engineering and AI coding agent workflows using fish, Ghostty, Neovim (LazyVim), mise, and TokyoNight Night.
 
 ## Install
 
@@ -8,36 +8,35 @@ Personal setup for a MacBook, managed with [chezmoi](https://www.chezmoi.io/). U
 sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply zouhir
 ```
 
-This installs packages, tools and configs, then applies system settings. It asks for your password when needed, and Homebrew may ask to install the Xcode Command Line Tools.
+This installs Homebrew (only for `fish`, `git`, `tmux`, and macOS GUI apps), `mise` (for all CLI tools and language runtimes), shell configs (including `~/.zshenv` so AI coding agents find every tool in non-interactive `zsh`), and macOS defaults.
 
 ## After sign-in
 
-These steps can't be scripted:
+These steps run once on a new Mac:
 
-1. Open 1Password and sign in.
-2. In **Settings → Developer**, turn on the SSH agent and CLI integration.
-3. Restore SSH host details:
+1. Open **1Password**, sign in, and enable **Settings → Developer → Integrate with 1Password CLI**.
+   *(Leave 1Password's SSH agent **off** — `setup-auth` clones your shared SSH key locally once so Git, SSH, and coding agents never trigger 1Password prompts.)*
+2. Pull your shared SSH key & host config and authenticate `gh`:
 
-   ```bash
-   op read "op://Personal/ssh-hosts/notesPlain" > ~/.ssh/config.local
-   chmod 600 ~/.ssh/config.local
+   ```fish
+   setup-auth
    ```
 
-4. Create nine desktops in Mission Control so `Ctrl+1–9` works.
+3. Verify the machine and non-interactive agent environment:
 
-API keys stay in 1Password and load at runtime, for example:
+   ```fish
+   doctor
+   ```
 
-```bash
-op run --env-file=.env.op -- your-command
-```
+4. Open **OrbStack** once to start the container daemon, and create nine desktops in Mission Control so `Ctrl+1–9` works.
 
-## Update
+## Daily commands
 
-```bash
-up
-```
-
-This pulls dotfiles, then upgrades Homebrew packages, mise tools and Neovim plugins.
+| Command | What it does |
+|---|---|
+| `setup-auth` | Pulls your shared SSH key (`~/.ssh/id_ed25519`) and `~/.ssh/config.local` from 1Password once, adds the key to Apple Keychain, and checks `gh` + GitHub SSH |
+| `doctor` | Verifies agent `zsh` `PATH`, 1Password-free Git/SSH, `gh`, OrbStack, and `chezmoi` status |
+| `up` | Pulls dotfiles, then upgrades Homebrew packages, `mise` tools, and Neovim plugins |
 
 ## Change something
 

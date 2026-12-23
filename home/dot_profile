@@ -1,0 +1,3 @@
+# Minimal PATH for POSIX /bin/sh and bash login shells.
+export EDITOR="nvim"
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$HOME/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"

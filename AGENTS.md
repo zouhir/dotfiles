@@ -9,19 +9,21 @@ Personal dotfiles for a MacBook, managed with chezmoi. Everything uses the **Tok
 `.chezmoiroot` points chezmoi at `home/`. Everything outside `home/` is repo documentation.
 
 - `home/dot_config/<tool>/` — tool configs, using chezmoi's naming (`dot_`, `private_`, `.tmpl`)
-- `home/.chezmoidata/packages.yaml` — OS-level packages from Homebrew
-- `home/dot_config/mise/config.toml` — CLI tools and runtimes
+- `home/dot_zshenv`, `home/dot_zprofile`, `home/dot_profile` — minimal POSIX/zsh `PATH` so non-interactive AI coding agents resolve `mise` shims and Homebrew tools
+- `home/.chezmoidata/packages.yaml` — macOS GUI casks and minimal OS packages (`fish`, `git`, `tmux`) from Homebrew
+- `home/dot_config/mise/config.toml` — all CLI tools and language runtimes
 - `home/.chezmoiscripts/{common,darwin}/` — setup scripts, numbered by run order
 
 ## Adding a New Tool
 
-1. Add a CLI tool or runtime to `home/dot_config/mise/config.toml`. Use `packages.yaml` only for GUI apps and things the OS must own, such as the shell.
+1. Add CLI tools and language runtimes to `home/dot_config/mise/config.toml`. Use `packages.yaml` only for macOS GUI apps, fonts, and OS-level tools unavailable in `mise`.
 2. Add its config under `home/dot_config/`.
 3. Use a `.tmpl` file only when the file needs chezmoi data or logic.
 
 ## Key Constraints
 
 - Keep v2 small. Prefer upstream defaults, and don't copy settings that match them.
-- Never commit secrets, private keys or host details. Resolve secrets at runtime with `op`.
+- Never commit secrets, private keys, or host details.
+- **Keep 1Password out of Git and SSH runtime paths.** Never wire `op-ssh-sign` into `dot_gitconfig` or 1Password's `IdentityAgent` into `private_dot_ssh/config` — `setup-auth` pulls the shared key from 1Password to `~/.ssh/id_ed25519` once per Mac so agents never hit 1Password prompts.
 - The git user name is `zouhir` and the email is `zouhir.chahoud@gmail.com`. Do not change them in `home/dot_gitconfig`.
 - New configs must use TokyoNight Night where applicable.

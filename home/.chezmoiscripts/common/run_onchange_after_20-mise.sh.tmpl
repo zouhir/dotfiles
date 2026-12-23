@@ -3,5 +3,7 @@
 set -euo pipefail
 
 export PATH="$HOME/.local/bin:$PATH"
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 command -v mise >/dev/null || curl -fsSL https://mise.run | sh
 mise install
+mise reshim

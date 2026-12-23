@@ -1,0 +1,14 @@
+# Loaded by every zsh invocation, including non-interactive commands run by
+# AI coding agents and IDEs. Keep it fast and silent.
+export EDITOR="nvim"
+
+typeset -U path PATH
+path=(
+    "$HOME/.local/share/mise/shims"
+    "$HOME/.local/bin"
+    "$HOME/.cargo/bin"
+    /opt/homebrew/bin
+    /opt/homebrew/sbin
+    $path
+)
+export PATH

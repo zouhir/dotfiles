@@ -1,17 +1,20 @@
 # OrbStack's include only works above every Host block.
 Include ~/.orbstack/ssh/config
 
-# Host details stay out of this public repo. See "After sign-in" in the README.
+# Host details stay out of this public repo. Restored once by `setup-auth`.
 Include config.local
 
 # ssh_config is first-match-wins, so host blocks go before `Host *`.
 Host github.com
     User git
-
-Host github.com yoyo-prod aarma-prod
-    IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
 
 Host *
+    IgnoreUnknown UseKeychain
+    AddKeysToAgent yes
+    UseKeychain yes
+    IdentityFile ~/.ssh/id_ed25519
     ControlMaster auto
     ControlPath ~/.ssh/sockets/%r@%h:%p
     ControlPersist 10m

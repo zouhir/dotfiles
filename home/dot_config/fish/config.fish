@@ -12,6 +12,11 @@ if status is-interactive
     type -q starship; and starship init fish | source
     type -q zoxide; and zoxide init fish | source
     type -q fzf; and fzf --fish | source
+    type -q direnv; and direnv hook fish | source
+end
+
+if status is-login
+    ssh-add -l >/dev/null 2>&1; or ssh-add --apple-load-keychain >/dev/null 2>&1
 end
 
 # --- Abbreviations ---

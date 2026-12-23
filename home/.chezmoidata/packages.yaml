@@ -1,13 +1,16 @@
-# OS-level packages only. CLI tools and runtimes live in dot_config/mise/config.toml.
+# OS-level packages and macOS GUI apps only.
+# All CLI tools and language runtimes live in dot_config/mise/config.toml.
 packages:
   darwin:
     formulae:
       - fish
+      - git
       - tmux
     casks:
       - 1password
       - 1password-cli
-      - claude
+      - antigravity
+      - chatgpt
       - firefox
       - font-jetbrains-mono-nerd-font
       - ghostty
@@ -15,4 +18,6 @@ packages:
       - orbstack
       - rectangle-pro
       - spotify
+      - tableplus
+      - tailscale-app
       - visual-studio-code

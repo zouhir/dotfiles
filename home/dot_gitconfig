@@ -1,13 +1,12 @@
 [user]
     name = zouhir
     email = zouhir.chahoud@gmail.com
-    signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILW3hUMMO5pXVHDesYNvSPobUWI4AtPUEUgZsHDZU16l
+    signingkey = ~/.ssh/id_ed25519
 
 [gpg]
     format = ssh
 
 [gpg "ssh"]
-    program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
     allowedSignersFile = ~/.ssh/allowed_signers
 
 [commit]
@@ -62,7 +61,19 @@
 [init]
     defaultBranch = main
 
-# Push over SSH, but keep fetches on HTTPS so a new machine can clone plugins
-# before the 1Password agent is set up.
+# Push over SSH, but keep fetches on HTTPS so a fresh machine can clone
+# before `setup-auth` pulls the local SSH key from 1Password.
 [url "git@github.com:"]
     pushInsteadOf = https://github.com/
+
+[credential "https://github.com"]
+    helper =
+    helper = !gh auth git-credential
+
+[credential "https://gist.github.com"]
+    helper =
+    helper = !gh auth git-credential
+
+# Machine-specific overrides (untracked).
+[include]
+    path = ~/.gitconfig.local

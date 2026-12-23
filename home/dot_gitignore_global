@@ -18,6 +18,3 @@
 # Dependencies
 node_modules/
 vendor/
-
-# Local Claude settings
-**/.claude/settings.local.json
