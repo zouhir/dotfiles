@@ -14,8 +14,8 @@ This installs Homebrew (only for `fish`, `git`, `tmux`, and macOS GUI apps), `mi
 
 These steps run once on a new Mac:
 
-1. Open **1Password**, sign in, and enable **Settings → Developer → Integrate with 1Password CLI**.
-   *(Leave 1Password's SSH agent **off** — `setup-auth` clones your shared SSH key locally once so Git, SSH, and coding agents never trigger 1Password prompts.)*
+1. Open **1Password**, sign in, and enable **Settings → Developer → Integrate with 1Password CLI** and **SSH agent**.
+   *(1Password's SSH agent is scoped strictly to `*-prod` servers in `~/.ssh/config`. GitHub and Git commit signing use the local `~/.ssh/id_ed25519` key cloned once by `setup-auth`, so coding agents never hit 1Password prompts.)*
 2. Pull your shared SSH key & host config and authenticate `gh`:
 
    ```fish

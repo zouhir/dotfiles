@@ -57,12 +57,19 @@ function doctor --description 'Verify MacBook AI dev toolchain, agent PATH, and 
         _warn "Custom gpg.ssh.program set: $sign_prog"
     end
 
-    set -l gh_agent (ssh -G github.com 2>/dev/null | awk 'tolower($1)=="identityagent"{print $2}')
+    set -l gh_agent (ssh -G github.com 2>/dev/null | awk 'tolower($1)=="identityagent"{$1=""; print}')
     if string match -qi '*1password*' -- "$gh_agent"
         _fail "ssh github.com still uses 1Password IdentityAgent ($gh_agent)"
         set failures (math $failures + 1)
     else
         _ok "ssh github.com does not use 1Password agent"
+    end
+
+    set -l prod_agent (ssh -G example-prod 2>/dev/null | awk 'tolower($1)=="identityagent"{$1=""; print}')
+    if string match -qi '*1password*' -- "$prod_agent"
+        _ok "ssh *-prod servers use 1Password SSH agent"
+    else
+        _warn "ssh *-prod servers are not using 1Password SSH agent"
     end
 
     if test -f ~/.ssh/id_ed25519

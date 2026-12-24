@@ -5,16 +5,21 @@ Include ~/.orbstack/ssh/config
 Include config.local
 
 # ssh_config is first-match-wins, so host blocks go before `Host *`.
+# GitHub uses the local key pulled by `setup-auth` so agents never hit 1Password.
 Host github.com
     User git
+    IdentityAgent none
     IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
+
+# Prod servers stay gated by 1Password Touch ID (private hostnames live in config.local).
+Host *-prod
+    IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 
 Host *
     IgnoreUnknown UseKeychain
     AddKeysToAgent yes
     UseKeychain yes
-    IdentityFile ~/.ssh/id_ed25519
     ControlMaster auto
     ControlPath ~/.ssh/sockets/%r@%h:%p
     ControlPersist 10m

@@ -24,6 +24,6 @@ Personal dotfiles for a MacBook, managed with chezmoi. Everything uses the **Tok
 
 - Keep v2 small. Prefer upstream defaults, and don't copy settings that match them.
 - Never commit secrets, private keys, or host details.
-- **Keep 1Password out of Git and SSH runtime paths.** Never wire `op-ssh-sign` into `dot_gitconfig` or 1Password's `IdentityAgent` into `private_dot_ssh/config` — `setup-auth` pulls the shared key from 1Password to `~/.ssh/id_ed25519` once per Mac so agents never hit 1Password prompts.
+- **Keep 1Password out of Git and GitHub SSH runtime paths.** Never wire `op-ssh-sign` into `dot_gitconfig` or 1Password's `IdentityAgent` into `github.com` or `Host *` — `setup-auth` pulls the shared key from 1Password to `~/.ssh/id_ed25519` once per Mac so agents never hit 1Password prompts. 1Password's `IdentityAgent` is scoped strictly to `Host *-prod` so production servers stay behind Touch ID.
 - The git user name is `zouhir` and the email is `zouhir.chahoud@gmail.com`. Do not change them in `home/dot_gitconfig`.
 - New configs must use TokyoNight Night where applicable.
